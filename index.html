@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELIAR & ELİPS TEKSTİL - Saha Santrali</title>
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/minimal.min.css">
+
+    <!-- Google Fonts - Space Mono for codes, Inter for UI -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --deep-void: #070A11;
+            --obsidian: #0B0F19;
+            --titanium: #0F172A;
+            --neon-zumer: #10B981;
+            --sibernetik-camgobegi: #06B6D4;
+            --endustriyel-amber: #F59E0B;
+            --durus-kirmizisi: #EF4444;
+            --slate-700: #334155;
+            --slate-600: #475569;
+            --slate-100: #F1F5F9;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--deep-void);
+            color: var(--slate-100);
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        /* Monospace for part codes */
+        .part-code {
+            font-family: 'Space Mono', monospace;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--obsidian);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--slate-700);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--slate-600);
+        }
+
+        /* Neon button style */
+        .neon-btn {
+            position: relative;
+            overflow: hidden;
+            background: transparent;
+            border: 2px solid var(--neon-zumer);
+            color: var(--neon-zumer);
+            padding: 10px 24px;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            z-index: 1;
+        }
+
+        .neon-btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, var(--neon-zumer), var(--sibernetik-camgobegi));
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        .neon-btn:hover {
+            color: var(--deep-void);
+        }
+
+        .neon-btn:hover::before {
+            opacity: 0.1;
+        }
+
+        .neon-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* Accent buttons */
+        .accent-amber-btn {
+            position: relative;
+            overflow: hidden;
+            background: var(--endustriyel-amber);
+            color: var(--deep-void);
+            border: none;
+            padding: 10px 24px;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .accent-amber-btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, var(--endustriyel-amber), #fbbf24);
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        .accent-amber-btn:hover {
+            box-shadow: 0 4px 20px rgba(245, 158, 11, 0.4);
+        }
+
+        .accent-red-btn {
+            position: relative;
+            overflow: hidden;
+            background: var(--durus-kirmizisi);
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .accent-red-btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, var(--durus-kirmizisi), #f87171);
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        .accent-red-btn:hover {
+            box-shadow: 0 4px 20px rgba(239, 68, 68, 0.4);
+        }
+
+        /* Card style */
+        .industrial-card {
+            background: var(--titanium);
+            border: 1px solid var(--slate-700);
+            backdrop-filter: blur(8px);
+            border-radius: 12px;
+            padding: 24px;
+            transition: all 0.3s ease;
+        }
+
+        .industrial-card:hover {
+            border-color: var(--neon-zumer);
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.1);
+        }
+
+        /* Tab styling */
+ .tab-btn {
+            @apply px-4 py-2 rounded-lg font-medium transition-all duration-200;
+            background: var(--obsidian);
+            border: 1px solid var(--slate-700);
+            color: var(--slate-100);
+        }
+
+        .tab-btn.active {
+            @apply border-[var(--neon-zumer)] color-[var(--neon-zumer)] shadow-[0_0_10px_rgba(16,185,129,0.3)];
+        }
+
+        /* Input styling */
+        .input-field {
+            @apply w-full px-3 py-2 bg-[var(--obsidian)] border border-[var(--slate-700)]
+                   rounded-lg text-sm placeholder-opacity-50 focus:outline-none
+                   focus:border-[var(--neon-zumer)] focus:shadow-[0_0_0_2px_rgba(16,185,129,0.1)];
+        }
+
+        /* Filter pills */
+        .filter-pill {
+            @apply px-3 py-1 rounded-full text-xs font-medium transition-all duration-200
+                   bg-[var(--obsidian)] border border-[var(--slate-700)] color-[var(--slate-400)]
+                   hover:bg-[var(--neon-zumer)] hover:text-[var(--deep-void)] hover:border-transparent;
+        }
+
+        .filter-pill.active {
+            @apply bg-[var(--neon-zumer)] color-[var(--deep-void)];
+        }
+
+        /* Status badges */
+        .status-badge {
+            @apply px-2 py-1 rounded text-xs font-medium;
+        }
+
+        .status-aktif { @apply bg-[var(--neon-zumer)] text-[var(--deep-void)]; }
+        .status-bekleme { @apply bg-[var(--endustriyel-amber)] text-[var(--deep-void)]; }
+        .status-tamamlandi { @apply bg-[var(--durus-kirmizisi)] text-white; }
+        .status-onaylandi { @apply bg-[var(--neon-zumer)] text-[var(--deep-void)]; }
+
+        /* Table styles */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .data-table th {
+            @apply text-xs font-medium uppercase tracking-wider text-[var(--slate-400)] mb-2;
+        }
+
+        .data-table td {
+            @apply text-sm leading-relaxed;
+        }
+
+        .data-table tr:nth-child(even) {
+            @apply bg-[var(--obsidian)];
+        }
+
+        .data-table tr:hover {
+            @apply bg-[var(--titanium)];
+        }
+
+        /* Modal overlay */
+        .modal-overlay {
+            @apply fixed inset-0 bg-black/60 backdrop-blur z-50 hidden items-center justify-center;
+        }
+
+        .modal-overlay.active {
+            @apply block;
+        }
+
+        /* Reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                transition: none !important;
+                animation: none !important;
+            }
+        }
+
+        /* Focus visible */
+        :focus-visible {
+            @apply outline-none ring-2 ring-[var(--neon-zumer)] ring-offset-2;
+        }
+
+        /* High contrast adjustments */
+        @media (forced-colors: active) {
+            .neon-btn {
+                forced-color-adjust: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Main App Shell -->
+    <div class="min-h-screen p-4 md:p-6">
+
+        <!-- Header -->
+        <header class="mb-6 md:mb-8">
+            <div class="flex items-center justify-between flex-wrap gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-lg bg-[var(--neon-zumer)] flex items-center justify-center">
+                        <i class="fa fa-microchip text-[var(--deep-void)] text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold tracking-wider">ELIAR & ELİPS TEKSTİL</h1>
+                        <p class="text-sm text-[var(--slate-400)]">Saha Santrali & Depo Yönetimi</p>
+                    </div>
+                </div>
+
+                <!-- User info / status -->
+                <div class="flex items-center gap-2">
+                    <span class="text-xs font-medium bg-[var(--obsidian)] px-2 py-1 rounded">Online</span>
+                    <span class="text-xs text-[var(--slate-400)]">Sistem</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Tabs -->
+        <div class="mb-4 md:mb-6">
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-2">
+                <button class="tab-btn active" data-tab="stok">📦 Stok</button>
+                <button class="tab-btn" data-tab="is_akisi">⚡ İş Akışı</button>
+                <button class="tab-btn" data-tab="rapor">📊 Rapor / Tesis</button>
+            </div>
+        </div>
+
+        <!-- Tab Content Areas -->
+        <div id="tab-stok" class="tab-content active space-y-4">
+            <!-- Stock Control Panel -->
+            <div class="industrial-card space-y-3">
+                <h2 class="text-lg font-medium tracking-wider mb-3">📦 Stok Kontrol Paneli</h2>
+
+                <!-- Filters -->
+                <div class="flex flex-wrap gap-2" id="stock-filters">
+                    <span class="filter-pill active" data-filter="all">Tümü</span>
+                    <span class="filter-pill" data-filter="low">Düşük Stok</span>
+                    <span class="filter-pill" data-filter="normal">Normal</span>
+                </div>
+
+                <!-- Stock Table -->
+                <div class="overflow-x-auto">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Parça Kodu</th>
+                                <th>Parça Adı</th>
+                                <th>Adet</th>
+                                <th>Konum</th>
+                                <th>Tesis</th>
+                                <th>Durum</th>
+                            </tr>
+                        </thead>
+                        <tbody id="stock-table-body">
+                            <!-- Content loaded via JS -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex gap-2" id="stock-actions">
+                    <button class="neon-btn" onclick="openPartAddModal()">➕ Parça Ekle</button>
+                    <button class="neon-btn accent-amber-btn" onclick="refreshStock()">🔄 Yenile</button>
+                </div>
+            </div>
+
+            <!-- Quick Add Modal -->
+            <div id="part-add-modal" class="modal-overlay" role="dialog" aria-modal="true">
+                <div class="bg-[var(--titanium)] rounded-lg p-6 w-full max-w-md border border-[var(--slate-700)]">
+                    <h3 class="text-lg font-medium mb-4">➕ Yeni Parça Ekle</h3>
+                    <form id="part-add-form" onsubmit="event.preventDefault(); addPartQuick();">
+                        <div class="grid grid-cols-2 gap-3 mb-3">
+                            <input type="text" class="input-field" placeholder="Parça Kodu*" required>
+                            <input type="text" class="input-field" placeholder="Parça Adı*">
+                        </div>
+                        <div class="mb-3">
+                            <input type="number" class="input-field" placeholder="Adet*" min="1" required>
+                        </div>
+                        <input type="text" class="input-field" placeholder="Konum" value="Depo">
+                        <input type="text" class="input-field" placeholder="Tesis *"
+                               oninput="this.value = this.value.replace(/[^a-zA-ZğüşıöçĞÜŞİÖÇ0-9\s]/g, '');">
+                        <div class="flex gap-3 mt-4">
+                            <button type="submit" class="accent-amber-btn w-full">✅ Kaydet</button>
+                            <button type="button" class="neon-btn w-full" onclick="closePartAddModal()">❌ İptal</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div id="tab-is-akisi" class="tab-content space-y-4">
+            <!-- Workflow Panel -->
+            <div class="industrial-card">
+                <h2 class="text-lg font-medium tracking-wider mb-3">⚡ İş Akışı</h2>
+
+                <!-- From Kamil (Manager) -->
+                <div class="industrial-card p-4 mb-4">
+                    <h3 class="text-sm font-medium uppercase tracking-wider text-[var(--endustriyel-amber)] mb-2">Kamil'den Talep</h3>
+                    <p class="text-sm text-[var(--slate-400)] mb-4">Yeni bir iş emri oluşturuluyor...</p>
+
+                    <div class="space-y-2">
+                        <button class="neon-btn w-full" onclick="createNewTask('servis')">🔧 Servis Görevi</button>
+                        <button class="neon-btn w-full" onclick="createNewTask('mekatronik')">⚙️ Mekatronik Görevi</button>
+                        <button class="neon-btn w-full accent-amber-btn w-full" onclick="createNewTask('elektronik')">🔌 Elektronik Görevi</button>
+                    </div>
+                </div>
+
+                <!-- To Kamil (Status) -->
+                <div class="industrial-card p-4">
+                    <h3 class="text-sm font-medium uppercase tracking-wider text-[var(--neon-zumer)] mb-2">Sahada Durum</h3>
+                    <p class="text-xs text-[var(--slate-400)] mb-2">Aktif Görevler</p>
+                    <div id="active-tasks-list">
+                        <!-- Content loaded via JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="tab-rapor" class="tab-content space-y-4">
+            <!-- Report Panel -->
+            <div class="industrial-card">
+                <h2 class="text-lg font-medium tracking-wider mb-3">📊 Rapor / Tesis</h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4">
+                    <div>
+                        <label class="block text-sm mb-2">Başlangıç Tarihi</label>
+                        <input type="date" class="input-field" id="report-start-date">
+                    </div>
+                    <div>
+                        <label class="block text-sm mb-2">Bitiş Tarihi</label>
+                        <input type="date" class="input-field" id="report-end-date">
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap gap-2" id="report-type-filters">
+                    <button class="neon-btn" onclick="exportReport('excel')">📊 Excel (.xlsx)</button>
+                    <button class="neon-btn" onclick="exportReport('pdf')">📑 PDF (.pdf)</button>
+                    <button class="neon-btn accent-amber-btn" onclick="exportReport('both')">📦 İkisini de İndir</button>
+                </div>
+
+                <div id="report-status" class="mt-4 text-sm text-[var(--slate-400)]">
+                    Rapor verisi yükleniyor...
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            loadStockData();
+            setupTabSwitching();
+            setupFilterPills();
+        });
+
+        // Tab Switching
+        function setupTabSwitching() {
+            const tabBtns = document.querySelectorAll('.tab-btn');
+
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // Remove active from all
+                    tabBtns.forEach(b => b.classList.remove('active'));
+                    // Add to clicked
+                    this.classList.add('active');
+
+                    // Hide all tab contents
+                    const tabContents = document.querySelectorAll('.tab-content');
+                    tabContents.forEach(content => content.classList.remove('active'));
+
+                    // Show selected tab
+                    const targetId = this.dataset.tab;
+                    const targetContent = document.getElementById('tab-' + targetId);
+                    if (targetContent) {
+                        targetContent.classList.add('active');
+                    }
+                });
+            });
+        }
+
+        // Filter Pills
+        function setupFilterPills() {
+            const filterPills = document.querySelectorAll('.filter-pill');
+
+            filterPills.forEach(pill => {
+                pill.addEventListener('click', function() {
+                    filterPills.forEach(p => p.classList.remove('active'));
+                    this.classList.add('active');
+                    applyStockFilter(this.dataset.filter);
+                });
+            });
+        }
+
+        function applyStockFilter(filter) {
+            // In a real implementation, filter the stock table rows
+            console.log('Filtre uygulandı:', filter);
+        }
+
+        // Load stock data from database
+        async function loadStockData() {
+            try {
+                const response = await fetch('/api/stocks');
+                if (response.ok) {
+                    const stocks = await response.json();
+                    renderStockTable(stocks);
+                }
+            } catch (error) {
+                console.error('Stok verisi yüklenemedi:', error);
+                showStockError();
+            }
+        }
+
+        function renderStockTable(stocks) {
+            const tbody = document.getElementById('stock-table-body');
+            if (!stocks || stocks.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="p-4 text-center text-[var(--slate-400)]">
+                            <i class="fa fa-folder-open text-[var(--slate-600)] mb-2 d-block"></i>
+                            <span>Kayıtlı parça bulunmuyor.</span>
+                            <br>
+                            <small>Katalog PDF yükleyerek parçaları sisteme ekleyebilirsiniz.</small>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            let html = '';
+            stocks.forEach((stock, index) => {
+                const adet = stock.adet || 0;
+                const konum = stock.konum || '-';
+                const tesis = stock.tesis || 'Müşteri';
+
+                // Status color
+                let statusClass = 'status-badge status-bekleme';
+                let statusText = 'Beklemede';
+                if (adet <= 3) {
+                    statusClass = 'status-badge status-aktif';
+                    statusText = 'Düşük Stok';
+                } else if (adet <= 10) {
+                    statusClass = 'status-badge status-bekleme';
+                    statusText = 'Az Stok';
+                } else {
+                    statusClass = 'status-badge status-bekleme';
+                    statusText = 'Yeterli';
+                }
+
+                html += `
+                    <tr>
+                        <td><span class="part-code">${stock.parca_kodu || 'Bilinmiyor'}</span></td>
+                        <td>${stock.parca_adi || 'Bilinmiyor'}</td>
+                        <td><span class="${statusClass}">${adet} adet</span></td>
+                        <td>${konum}</td>
+                        <td>${tesis}</td>
+                        <td><span class="${statusClass}">${statusText}</span></td>
+                    </tr>
+                `;
+            });
+
+            tbody.innerHTML = html;
+        }
+
+        function showStockError() {
+            const tbody = document.getElementById('stock-table-body');
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="6" class="p-4 text-center text-[var(--slate-400)]">
+                        <i class="fa fa-exclamation-triangle text-[var(--slate-600)] mb-2 d-block"></i>
+                        <span>Stok verisi yüklenirken hata oluştu.</span>
+                    </td>
+                </tr>
+            `;
+        }
+
+        // Quick Add Part
+        function openPartAddModal() {
+            document.getElementById('part-add-modal').classList.add('active');
+        }
+
+        function closePartAddModal() {
+            document.getElementById('part-add-modal').classList.remove('active');
+        }
+
+        async function addPartQuick() {
+            const form = document.getElementById('part-add-form');
+            const formData = new FormData(form);
+
+            const data = {
+                parca_kodu: formData.get('parca_kodu'),
+                parca_adi: formData.get('parca_adi') || '',
+                adet: parseInt(formData.get('adet')) || 1,
+                konum: formData.get('konum') || 'Depo',
+                tesis: formData.get('tesis') || 'Müşteri'
+            };
+
+            try {
+                const response = await fetch('/api/stocks', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                if (response.ok) {
+                    closePartAddModal();
+                    loadStockData();
+                    showNotification('✅ Parça başarıyla eklendi!', 'success');
+                } else {
+                    const err = await response.json();
+                    showNotification('❌ ' + (err.message || 'Hata'), 'error');
+                }
+            } catch (error) {
+                showNotification('❌ İletişim hatası', 'error');
+            }
+        }
+
+        // Create new task
+        function createNewTask(type) {
+            const taskTypes = {
+                servis: '🔧 Servis Görevi',
+                mekatronik: '⚙️ Mekatronik Görevi',
+                elektronik: '🔌 Elektronik Görevi'
+            };
+
+            showNotification('' + taskTypes[type] + ' oluşturuluyor...', 'info');
+        }
+
+        // Export Report
+        async function exportReport(type) {
+            const startDate = document.getElementById('report-start-date')?.value;
+            const endDate = document.getElementById('report-end-date')?.value;
+
+            const statusDiv = document.getElementById('report-status');
+            statusDiv.textContent = 'Rapor hazırlanıyor...';
+
+            try {
+                const response = await fetch('/api/report', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        type: type,
+                        start_date: startDate,
+                        end_date: endDate
+                    })
+                });
+
+                if (response.ok) {
+                    const result = await response.json();
+                    showNotification('✅ ' + result.message, 'success');
+
+                    // In real app, would trigger download
+                    if (type === 'excel') {
+                        // Would download Excel file
+                    } else if (type === 'pdf') {
+                        // Would download PDF file
+                    } else if (type === 'both') {
+                        // Would download both
+                    }
+                } else {
+                    const err = await response.json();
+                    showNotification('❌ ' + (err.message || 'Rapor hatası'), 'error');
+                }
+            } catch (error) {
+                showNotification('❌ İletişim hatası', 'error');
+            }
+        }
+
+        // Show notification
+        function showNotification(message, type = 'info') {
+            // Create notification element
+            const notif = document.createElement('div');
+            notif.className = `fixed top-4 right-4 px-6 py-3 rounded-lg text-sm font-medium ${
+                type === 'success' ? 'bg-[var(--neon-zumer)] text-[var(--deep-void)]' :
+                type === 'error' ? 'bg-[var(--durus-kirmizisi)] text-white' :
+                'bg-[var(--endustriyel-amber)] text-[var(--deep-void)]'
+            }`;
+            notif.textContent = message;
+            notif.style.zIndex = '1000';
+
+            document.body.appendChild(notif);
+
+            // Remove after 3 seconds
+            setTimeout(() => {
+                if (notif.parentNode) {
+                    notif.parentNode.removeChild(notif);
+                }
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
