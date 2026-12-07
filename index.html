@@ -1,673 +1,449 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" class="dark">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ELIAR & ELİPS TEKSTİL - Saha Santrali</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ELIAR & ELİPS — AI Industrial Cyber-MES</title>
+    <meta name="theme-color" content="#030712">
 
-    <!-- Tailwind CSS via CDN -->
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        void: '#030712',
+                        obsidian: '#0b0f19',
+                        titanium: '#0f172a',
+                        neon: '#10b981',
+                        cyber: '#06b6d4',
+                        amber: '#f59e0b',
+                        danger: '#ef4444',
+                    },
+                    boxShadow: {
+                        'neon': '0 0 25px rgba(16, 185, 129, 0.35)',
+                        'cyber': '0 0 25px rgba(6, 182, 212, 0.35)',
+                        'glass': '0 8px 32px 0 rgba(0, 0, 0, 0.37)',
+                    }
+                }
+            }
+        }
+    </script>
 
-    <!-- Font Awesome for icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/minimal.min.css">
-
-    <!-- Google Fonts - Space Mono for codes, Inter for UI -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome & Google Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 
     <style>
-        :root {
-            --deep-void: #070A11;
-            --obsidian: #0B0F19;
-            --titanium: #0F172A;
-            --neon-zumer: #10B981;
-            --sibernetik-camgobegi: #06B6D4;
-            --endustriyel-amber: #F59E0B;
-            --durus-kirmizisi: #EF4444;
-            --slate-700: #334155;
-            --slate-600: #475569;
-            --slate-100: #F1F5F9;
-        }
-
-        * {
-            box-sizing: border-box;
-        }
-
         body {
+            background-color: #030712;
+            color: #f8fafc;
             font-family: 'Inter', sans-serif;
-            background-color: var(--deep-void);
-            color: var(--slate-100);
-            min-height: 100vh;
-            margin: 0;
+            overflow-x: hidden;
         }
 
-        /* Monospace for part codes */
-        .part-code {
-            font-family: 'Space Mono', monospace;
+        .cyber-grid {
+            background-image: linear-gradient(to right, rgba(16, 185, 129, 0.03) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(16, 185, 129, 0.03) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(51, 65, 85, 0.6);
+            border-radius: 1.25rem;
+        }
+
+        .glass-panel:hover {
+            border-color: rgba(16, 185, 129, 0.4);
+            box-shadow: 0 0 30px rgba(16, 185, 129, 0.1);
+        }
+
+        .glow-btn {
+            background: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
+            color: #030712;
             font-weight: 700;
-            letter-spacing: 0.05em;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
         }
 
-        /* Custom scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-            height: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: var(--obsidian);
-        }
-        ::-webkit-scrollbar-thumb {
-            background: var(--slate-700);
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: var(--slate-600);
+        .glow-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 30px rgba(16, 185, 129, 0.6);
         }
 
-        /* Neon button style */
-        .neon-btn {
-            position: relative;
-            overflow: hidden;
-            background: transparent;
-            border: 2px solid var(--neon-zumer);
-            color: var(--neon-zumer);
-            padding: 10px 24px;
-            font-family: 'Inter', sans-serif;
-            font-size: 14px;
-            font-weight: 500;
-            letter-spacing: 0.05em;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            z-index: 1;
-        }
-
-        .neon-btn::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(90deg, var(--neon-zumer), var(--sibernetik-camgobegi));
-            z-index: -1;
-            opacity: 0;
-            transition: opacity 0.2s ease;
-        }
-
-        .neon-btn:hover {
-            color: var(--deep-void);
-        }
-
-        .neon-btn:hover::before {
-            opacity: 0.1;
-        }
-
-        .neon-btn:active {
-            transform: scale(0.98);
-        }
-
-        /* Accent buttons */
-        .accent-amber-btn {
-            position: relative;
-            overflow: hidden;
-            background: var(--endustriyel-amber);
-            color: var(--deep-void);
-            border: none;
-            padding: 10px 24px;
-            font-family: 'Inter', sans-serif;
-            font-size: 14px;
-            font-weight: 500;
-            letter-spacing: 0.05em;
-            cursor: pointer;
+        .cyber-input {
+            background: #0b0f19;
+            border: 1px solid #334155;
+            color: #f8fafc;
+            border-radius: 0.75rem;
             transition: all 0.2s ease;
         }
 
-        .accent-amber-btn::before {
-            content: '';
+        .cyber-input:focus {
+            outline: none;
+            border-color: #10b981;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+        }
+
+        @keyframes scanline {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(1000%); }
+        }
+
+        .scanline::after {
+            content: "";
             position: absolute;
-            inset: 0;
-            background: linear-gradient(90deg, var(--endustriyel-amber), #fbbf24);
-            z-index: -1;
-            opacity: 0;
-            transition: opacity 0.2s ease;
-        }
-
-        .accent-amber-btn:hover {
-            box-shadow: 0 4px 20px rgba(245, 158, 11, 0.4);
-        }
-
-        .accent-red-btn {
-            position: relative;
-            overflow: hidden;
-            background: var(--durus-kirmizisi);
-            color: white;
-            border: none;
-            padding: 10px 24px;
-            font-family: 'Inter', sans-serif;
-            font-size: 14px;
-            font-weight: 500;
-            letter-spacing: 0.05em;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .accent-red-btn::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(90deg, var(--durus-kirmizisi), #f87171);
-            z-index: -1;
-            opacity: 0;
-            transition: opacity 0.2s ease;
-        }
-
-        .accent-red-btn:hover {
-            box-shadow: 0 4px 20px rgba(239, 68, 68, 0.4);
-        }
-
-        /* Card style */
-        .industrial-card {
-            background: var(--titanium);
-            border: 1px solid var(--slate-700);
-            backdrop-filter: blur(8px);
-            border-radius: 12px;
-            padding: 24px;
-            transition: all 0.3s ease;
-        }
-
-        .industrial-card:hover {
-            border-color: var(--neon-zumer);
-            box-shadow: 0 0 20px rgba(16, 185, 129, 0.1);
-        }
-
-        /* Tab styling */
- .tab-btn {
-            @apply px-4 py-2 rounded-lg font-medium transition-all duration-200;
-            background: var(--obsidian);
-            border: 1px solid var(--slate-700);
-            color: var(--slate-100);
-        }
-
-        .tab-btn.active {
-            @apply border-[var(--neon-zumer)] color-[var(--neon-zumer)] shadow-[0_0_10px_rgba(16,185,129,0.3)];
-        }
-
-        /* Input styling */
-        .input-field {
-            @apply w-full px-3 py-2 bg-[var(--obsidian)] border border-[var(--slate-700)]
-                   rounded-lg text-sm placeholder-opacity-50 focus:outline-none
-                   focus:border-[var(--neon-zumer)] focus:shadow-[0_0_0_2px_rgba(16,185,129,0.1)];
-        }
-
-        /* Filter pills */
-        .filter-pill {
-            @apply px-3 py-1 rounded-full text-xs font-medium transition-all duration-200
-                   bg-[var(--obsidian)] border border-[var(--slate-700)] color-[var(--slate-400)]
-                   hover:bg-[var(--neon-zumer)] hover:text-[var(--deep-void)] hover:border-transparent;
-        }
-
-        .filter-pill.active {
-            @apply bg-[var(--neon-zumer)] color-[var(--deep-void)];
-        }
-
-        /* Status badges */
-        .status-badge {
-            @apply px-2 py-1 rounded text-xs font-medium;
-        }
-
-        .status-aktif { @apply bg-[var(--neon-zumer)] text-[var(--deep-void)]; }
-        .status-bekleme { @apply bg-[var(--endustriyel-amber)] text-[var(--deep-void)]; }
-        .status-tamamlandi { @apply bg-[var(--durus-kirmizisi)] text-white; }
-        .status-onaylandi { @apply bg-[var(--neon-zumer)] text-[var(--deep-void)]; }
-
-        /* Table styles */
-        .data-table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-
-        .data-table th {
-            @apply text-xs font-medium uppercase tracking-wider text-[var(--slate-400)] mb-2;
-        }
-
-        .data-table td {
-            @apply text-sm leading-relaxed;
-        }
-
-        .data-table tr:nth-child(even) {
-            @apply bg-[var(--obsidian)];
-        }
-
-        .data-table tr:hover {
-            @apply bg-[var(--titanium)];
-        }
-
-        /* Modal overlay */
-        .modal-overlay {
-            @apply fixed inset-0 bg-black/60 backdrop-blur z-50 hidden items-center justify-center;
-        }
-
-        .modal-overlay.active {
-            @apply block;
-        }
-
-        /* Reduced motion */
-        @media (prefers-reduced-motion: reduce) {
-            * {
-                transition: none !important;
-                animation: none !important;
-            }
-        }
-
-        /* Focus visible */
-        :focus-visible {
-            @apply outline-none ring-2 ring-[var(--neon-zumer)] ring-offset-2;
-        }
-
-        /* High contrast adjustments */
-        @media (forced-colors: active) {
-            .neon-btn {
-                forced-color-adjust: none;
-            }
+            top: 0; left: 0; right: 0; height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(16, 185, 129, 0.5), transparent);
+            animation: scanline 6s linear infinite;
+            pointer-events: none;
         }
     </style>
 </head>
-<body>
-    <!-- Main App Shell -->
-    <div class="min-h-screen p-4 md:p-6">
+<body class="cyber-grid min-h-screen pb-20">
 
-        <!-- Header -->
-        <header class="mb-6 md:mb-8">
-            <div class="flex items-center justify-between flex-wrap gap-4">
+    <!-- Top Navigation / Telemetry Bar -->
+    <header class="sticky top-0 z-50 glass-panel border-x-0 border-t-0 rounded-none px-4 py-3">
+        <div class="max-w-4xl mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-neon to-cyber flex items-center justify-center shadow-neon">
+                    <i class="fa fa-industry text-void text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="font-display font-bold text-sm tracking-wider text-white">ELİAR &amp; ELİPS</h1>
+                    <p class="text-[10px] text-cyber font-mono uppercase tracking-widest">TEKSTİL OTOMASYON</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <div class="flex items-center gap-2 px-3 py-1 rounded-full bg-obsidian border border-slate-700 text-xs font-mono">
+                    <span class="w-2 h-2 rounded-full bg-neon animate-ping"></span>
+                    <span class="text-neon">SİSTEM AKTİF</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-4xl mx-auto px-4 mt-6 space-y-6">
+
+        <!-- AI Core Status Banner -->
+        <div class="glass-panel p-5 relative overflow-hidden scanline">
+            <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-neon/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 relative z-10">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neon/10 border border-neon/30 text-neon text-xs font-mono mb-2">
+                        <i class="fa fa-warehouse text-[10px]"></i> ELİAR &amp; ELİPS DEPO YÖNETİMİ AKTİF
+                    </div>
+                    <h2 class="font-display text-2xl font-bold tracking-tight text-white">Saha Santrali &amp; Depo Yönetimi</h2>
+                    <p class="text-slate-400 text-sm mt-1">Parça, kategori ve tesis operasyonları anlık olarak Telegram botuyla senkronize edilir.</p>
+                </div>
                 <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-lg bg-[var(--neon-zumer)] flex items-center justify-center">
-                        <i class="fa fa-microchip text-[var(--deep-void)] text-xl"></i>
+                    <div class="glass-panel px-4 py-3 rounded-xl text-center">
+                        <div class="text-[10px] uppercase font-mono text-slate-400">Toplam Parça</div>
+                        <div id="stat-total" class="font-mono text-2xl font-bold text-neon">0</div>
+                    </div>
+                    <div class="glass-panel px-4 py-3 rounded-xl text-center">
+                        <div class="text-[10px] uppercase font-mono text-slate-400">Kritik Stok</div>
+                        <div id="stat-critical" class="font-mono text-2xl font-bold text-amber">0</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Controls & Categories Bar -->
+        <div class="glass-panel p-4 flex flex-col md:flex-row items-center justify-between gap-4">
+            <!-- Category Filter Chips -->
+            <div class="flex items-center gap-2 overflow-x-auto w-full md:w-auto pb-2 md:pb-0" id="category-filters">
+                <button onclick="filterCategory('Tümü')" class="cat-btn px-4 py-2 rounded-xl text-xs font-semibold font-mono bg-neon text-void transition-all">TÜMÜ</button>
+                <button onclick="filterCategory('Elektronik')" class="cat-btn px-4 py-2 rounded-xl text-xs font-semibold font-mono bg-obsidian border border-slate-700 text-slate-300 hover:border-cyber transition-all">ELEKTRONİK</button>
+                <button onclick="filterCategory('Mekatronik')" class="cat-btn px-4 py-2 rounded-xl text-xs font-semibold font-mono bg-obsidian border border-slate-700 text-slate-300 hover:border-cyber transition-all">MEKATRONİK</button>
+                <button onclick="filterCategory('Kontrolör')" class="cat-btn px-4 py-2 rounded-xl text-xs font-semibold font-mono bg-obsidian border border-slate-700 text-slate-300 hover:border-cyber transition-all">KONTROLÖR</button>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex items-center gap-3 w-full md:w-auto justify-end">
+                <button onclick="openModal()" class="glow-btn px-5 py-2.5 rounded-xl text-xs uppercase tracking-wider flex items-center gap-2 w-full md:w-auto justify-center">
+                    <i class="fa fa-plus-circle"></i> Yeni Parça Ekle
+                </button>
+            </div>
+        </div>
+
+        <!-- Stock Table Panel -->
+        <div class="glass-panel overflow-hidden">
+            <div class="p-4 border-b border-slate-800 flex items-center justify-between">
+                <h3 class="font-display font-bold text-sm uppercase tracking-wider text-slate-200 flex items-center gap-2">
+                    <i class="fa fa-boxes text-neon"></i> Envanter &amp; Parça Listesi
+                </h3>
+                <div class="relative w-48 sm:w-64">
+                    <i class="fa fa-search absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i>
+                    <input type="text" id="search-input" oninput="handleSearch(this.value)" placeholder="Parça ara..." class="cyber-input w-full pl-9 pr-3 py-1.5 text-xs font-mono">
+                </div>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-sm">
+                    <thead>
+                        <tr class="bg-obsidian/60 text-slate-400 font-mono text-[11px] uppercase tracking-wider border-b border-slate-800">
+                            <th class="p-4">Parça Kodu</th>
+                            <th class="p-4">Parça Adı</th>
+                            <th class="p-4">Kategori</th>
+                            <th class="p-4">Adet</th>
+                            <th class="p-4">Konum / Tesis</th>
+                            <th class="p-4 text-right">İşlemler</th>
+                        </tr>
+                    </thead>
+                    <tbody id="stock-tbody" class="divide-y divide-slate-800/60 font-sans">
+                        <!-- JS ile dolacak -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Add/Edit Stock Modal -->
+    <div id="stock-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div class="glass-panel w-full max-w-md p-6 relative border border-slate-700 shadow-2xl">
+            <div class="flex items-center justify-between mb-6">
+                <h3 id="modal-title" class="font-display text-lg font-bold text-white flex items-center gap-2">
+                    <i class="fa fa-box-open text-neon"></i> Yeni Parça Tanımla
+                </h3>
+                <button onclick="closeModal()" class="text-slate-400 hover:text-white transition-colors">
+                    <i class="fa fa-times text-lg"></i>
+                </button>
+            </div>
+
+            <form id="stock-form" onsubmit="event.preventDefault(); saveStock();" class="space-y-4">
+                <input type="hidden" id="edit-mode" value="false">
+                <div>
+                    <label class="block text-xs font-mono uppercase text-slate-400 mb-1.5">Parça Kodu *</label>
+                    <input type="text" id="parca-kodu" required class="cyber-input w-full p-3 font-mono text-sm" placeholder="Örn: 41835ND">
+                </div>
+                <div>
+                    <label class="block text-xs font-mono uppercase text-slate-400 mb-1.5">Parça Adı *</label>
+                    <input type="text" id="parca-adi" required class="cyber-input w-full p-3 text-sm" placeholder="Örn: Apexco Salmastra">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-mono uppercase text-slate-400 mb-1.5">Kategori *</label>
+                        <select id="parca-kategori" class="cyber-input w-full p-3 text-sm">
+                            <option value="Elektronik">Elektronik</option>
+                            <option value="Mekatronik">Mekatronik</option>
+                            <option value="Kontrolör">Kontrolör</option>
+                        </select>
                     </div>
                     <div>
-                        <h1 class="text-xl font-bold tracking-wider">ELIAR & ELİPS TEKSTİL</h1>
-                        <p class="text-sm text-[var(--slate-400)]">Saha Santrali & Depo Yönetimi</p>
+                        <label class="block text-xs font-mono uppercase text-slate-400 mb-1.5">Adet *</label>
+                        <input type="number" id="parca-adet" required min="0" value="1" class="cyber-input w-full p-3 font-mono text-sm">
                     </div>
                 </div>
-
-                <!-- User info / status -->
-                <div class="flex items-center gap-2">
-                    <span class="text-xs font-medium bg-[var(--obsidian)] px-2 py-1 rounded">Online</span>
-                    <span class="text-xs text-[var(--slate-400)]">Sistem</span>
-                </div>
-            </div>
-        </header>
-
-        <!-- Main Tabs -->
-        <div class="mb-4 md:mb-6">
-            <div class="grid grid-cols-2 md:grid-cols-3 gap-2">
-                <button class="tab-btn active" data-tab="stok">📦 Stok</button>
-                <button class="tab-btn" data-tab="is_akisi">⚡ İş Akışı</button>
-                <button class="tab-btn" data-tab="rapor">📊 Rapor / Tesis</button>
-            </div>
-        </div>
-
-        <!-- Tab Content Areas -->
-        <div id="tab-stok" class="tab-content active space-y-4">
-            <!-- Stock Control Panel -->
-            <div class="industrial-card space-y-3">
-                <h2 class="text-lg font-medium tracking-wider mb-3">📦 Stok Kontrol Paneli</h2>
-
-                <!-- Filters -->
-                <div class="flex flex-wrap gap-2" id="stock-filters">
-                    <span class="filter-pill active" data-filter="all">Tümü</span>
-                    <span class="filter-pill" data-filter="low">Düşük Stok</span>
-                    <span class="filter-pill" data-filter="normal">Normal</span>
-                </div>
-
-                <!-- Stock Table -->
-                <div class="overflow-x-auto">
-                    <table class="data-table">
-                        <thead>
-                            <tr>
-                                <th>Parça Kodu</th>
-                                <th>Parça Adı</th>
-                                <th>Adet</th>
-                                <th>Konum</th>
-                                <th>Tesis</th>
-                                <th>Durum</th>
-                            </tr>
-                        </thead>
-                        <tbody id="stock-table-body">
-                            <!-- Content loaded via JS -->
-                        </tbody>
-                    </table>
-                </div>
-
-                <!-- Action Buttons -->
-                <div class="flex gap-2" id="stock-actions">
-                    <button class="neon-btn" onclick="openPartAddModal()">➕ Parça Ekle</button>
-                    <button class="neon-btn accent-amber-btn" onclick="refreshStock()">🔄 Yenile</button>
-                </div>
-            </div>
-
-            <!-- Quick Add Modal -->
-            <div id="part-add-modal" class="modal-overlay" role="dialog" aria-modal="true">
-                <div class="bg-[var(--titanium)] rounded-lg p-6 w-full max-w-md border border-[var(--slate-700)]">
-                    <h3 class="text-lg font-medium mb-4">➕ Yeni Parça Ekle</h3>
-                    <form id="part-add-form" onsubmit="event.preventDefault(); addPartQuick();">
-                        <div class="grid grid-cols-2 gap-3 mb-3">
-                            <input type="text" class="input-field" placeholder="Parça Kodu*" required>
-                            <input type="text" class="input-field" placeholder="Parça Adı*">
-                        </div>
-                        <div class="mb-3">
-                            <input type="number" class="input-field" placeholder="Adet*" min="1" required>
-                        </div>
-                        <input type="text" class="input-field" placeholder="Konum" value="Depo">
-                        <input type="text" class="input-field" placeholder="Tesis *"
-                               oninput="this.value = this.value.replace(/[^a-zA-ZğüşıöçĞÜŞİÖÇ0-9\s]/g, '');">
-                        <div class="flex gap-3 mt-4">
-                            <button type="submit" class="accent-amber-btn w-full">✅ Kaydet</button>
-                            <button type="button" class="neon-btn w-full" onclick="closePartAddModal()">❌ İptal</button>
-                        </div>
-                    </form>
-                </div>
-            </div>
-        </div>
-
-        <div id="tab-is-akisi" class="tab-content space-y-4">
-            <!-- Workflow Panel -->
-            <div class="industrial-card">
-                <h2 class="text-lg font-medium tracking-wider mb-3">⚡ İş Akışı</h2>
-
-                <!-- From Kamil (Manager) -->
-                <div class="industrial-card p-4 mb-4">
-                    <h3 class="text-sm font-medium uppercase tracking-wider text-[var(--endustriyel-amber)] mb-2">Kamil'den Talep</h3>
-                    <p class="text-sm text-[var(--slate-400)] mb-4">Yeni bir iş emri oluşturuluyor...</p>
-
-                    <div class="space-y-2">
-                        <button class="neon-btn w-full" onclick="createNewTask('servis')">🔧 Servis Görevi</button>
-                        <button class="neon-btn w-full" onclick="createNewTask('mekatronik')">⚙️ Mekatronik Görevi</button>
-                        <button class="neon-btn w-full accent-amber-btn w-full" onclick="createNewTask('elektronik')">🔌 Elektronik Görevi</button>
-                    </div>
-                </div>
-
-                <!-- To Kamil (Status) -->
-                <div class="industrial-card p-4">
-                    <h3 class="text-sm font-medium uppercase tracking-wider text-[var(--neon-zumer)] mb-2">Sahada Durum</h3>
-                    <p class="text-xs text-[var(--slate-400)] mb-2">Aktif Görevler</p>
-                    <div id="active-tasks-list">
-                        <!-- Content loaded via JS -->
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div id="tab-rapor" class="tab-content space-y-4">
-            <!-- Report Panel -->
-            <div class="industrial-card">
-                <h2 class="text-lg font-medium tracking-wider mb-3">📊 Rapor / Tesis</h2>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4">
+                <div class="grid grid-cols-2 gap-4">
                     <div>
-                        <label class="block text-sm mb-2">Başlangıç Tarihi</label>
-                        <input type="date" class="input-field" id="report-start-date">
+                        <label class="block text-xs font-mono uppercase text-slate-400 mb-1.5">Konum</label>
+                        <input type="text" id="parca-konum" value="Depo A" class="cyber-input w-full p-3 text-sm">
                     </div>
                     <div>
-                        <label class="block text-sm mb-2">Bitiş Tarihi</label>
-                        <input type="date" class="input-field" id="report-end-date">
+                        <label class="block text-xs font-mono uppercase text-slate-400 mb-1.5">Tesis / Müşteri *</label>
+                        <input type="text" id="parca-tesis" required placeholder="Örn: Ömer" class="cyber-input w-full p-3 text-sm">
                     </div>
                 </div>
 
-                <div class="flex flex-wrap gap-2" id="report-type-filters">
-                    <button class="neon-btn" onclick="exportReport('excel')">📊 Excel (.xlsx)</button>
-                    <button class="neon-btn" onclick="exportReport('pdf')">📑 PDF (.pdf)</button>
-                    <button class="neon-btn accent-amber-btn" onclick="exportReport('both')">📦 İkisini de İndir</button>
+                <div class="pt-4 flex items-center gap-3">
+                    <button type="button" onclick="closeModal()" class="flex-1 px-4 py-3 rounded-xl border border-slate-700 text-slate-300 text-xs font-bold uppercase tracking-wider hover:bg-slate-800 transition-all">İptal</button>
+                    <button type="submit" class="flex-1 glow-btn py-3 rounded-xl text-xs uppercase tracking-wider">Kaydet ve Botu Bilgilendir</button>
                 </div>
-
-                <div id="report-status" class="mt-4 text-sm text-[var(--slate-400)]">
-                    Rapor verisi yükleniyor...
-                </div>
-            </div>
+            </form>
         </div>
-
     </div>
 
-    <!-- Scripts -->
+    <!-- Notification Toast -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300">
+        <div class="glass-panel px-5 py-4 flex items-center gap-3 border border-neon/40 shadow-neon">
+            <i id="toast-icon" class="fa fa-check-circle text-neon text-lg"></i>
+            <div>
+                <div id="toast-title" class="text-xs font-mono font-bold text-white">Bot Bildirimi Gönderildi</div>
+                <div id="toast-msg" class="text-xs text-slate-300">İşlem başarıyla gerçekleştirildi.</div>
+            </div>
+        </div>
+    </div>
+
     <script>
+        // State
+        let stocks = [
+            { parca_kodu: "41835", parca_adi: "Apexco Salmastra", kategori: "Mekatronik", adet: 15, konum: "Depo A", tesis: "Ömer" },
+            { parca_kodu: "42912", parca_adi: "Titan Prime Gear", kategori: "Kontrolör", adet: 3, konum: "Depo B", tesis: "Kamil" },
+            { parca_kodu: "43567", parca_adi: "LaserCut Bearing", kategori: "Elektronik", adet: 47, konum: "Depo A", tesis: "Ömer" },
+            { parca_kodu: "44100", parca_adi: "Eliar PLC Controller", kategori: "Kontrolör", adet: 2, konum: "Pan", tesis: "Kamil" }
+        ];
+        let currentCategory = 'Tümü';
+        let searchQuery = '';
+
         // Initialize
-        document.addEventListener('DOMContentLoaded', function() {
-            loadStockData();
-            setupTabSwitching();
-            setupFilterPills();
+        document.addEventListener('DOMContentLoaded', () => {
+            renderTable();
+            updateStats();
         });
 
-        // Tab Switching
-        function setupTabSwitching() {
-            const tabBtns = document.querySelectorAll('.tab-btn');
-
-            tabBtns.forEach(btn => {
-                btn.addEventListener('click', function() {
-                    // Remove active from all
-                    tabBtns.forEach(b => b.classList.remove('active'));
-                    // Add to clicked
-                    this.classList.add('active');
-
-                    // Hide all tab contents
-                    const tabContents = document.querySelectorAll('.tab-content');
-                    tabContents.forEach(content => content.classList.remove('active'));
-
-                    // Show selected tab
-                    const targetId = this.dataset.tab;
-                    const targetContent = document.getElementById('tab-' + targetId);
-                    if (targetContent) {
-                        targetContent.classList.add('active');
-                    }
-                });
-            });
-        }
-
-        // Filter Pills
-        function setupFilterPills() {
-            const filterPills = document.querySelectorAll('.filter-pill');
-
-            filterPills.forEach(pill => {
-                pill.addEventListener('click', function() {
-                    filterPills.forEach(p => p.classList.remove('active'));
-                    this.classList.add('active');
-                    applyStockFilter(this.dataset.filter);
-                });
-            });
-        }
-
-        function applyStockFilter(filter) {
-            // In a real implementation, filter the stock table rows
-            console.log('Filtre uygulandı:', filter);
-        }
-
-        // Load stock data from database
-        async function loadStockData() {
-            try {
-                const response = await fetch('/api/stocks');
-                if (response.ok) {
-                    const stocks = await response.json();
-                    renderStockTable(stocks);
+        // Filter Category
+        function filterCategory(cat) {
+            currentCategory = cat;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if(btn.textContent.trim().toUpperCase() === cat.toUpperCase()) {
+                    btn.className = 'cat-btn px-4 py-2 rounded-xl text-xs font-semibold font-mono bg-neon text-void transition-all';
+                } else {
+                    btn.className = 'cat-btn px-4 py-2 rounded-xl text-xs font-semibold font-mono bg-obsidian border border-slate-700 text-slate-300 hover:border-cyber transition-all';
                 }
-            } catch (error) {
-                console.error('Stok verisi yüklenemedi:', error);
-                showStockError();
-            }
+            });
+            renderTable();
         }
 
-        function renderStockTable(stocks) {
-            const tbody = document.getElementById('stock-table-body');
-            if (!stocks || stocks.length === 0) {
-                tbody.innerHTML = `
-                    <tr>
-                        <td colspan="6" class="p-4 text-center text-[var(--slate-400)]">
-                            <i class="fa fa-folder-open text-[var(--slate-600)] mb-2 d-block"></i>
-                            <span>Kayıtlı parça bulunmuyor.</span>
-                            <br>
-                            <small>Katalog PDF yükleyerek parçaları sisteme ekleyebilirsiniz.</small>
-                        </td>
-                    </tr>
-                `;
+        // Search
+        function handleSearch(val) {
+            searchQuery = val.toLowerCase();
+            renderTable();
+        }
+
+        // Render Table
+        function renderTable() {
+            const tbody = document.getElementById('stock-tbody');
+            let filtered = stocks.filter(s => {
+                const matchCat = currentCategory === 'Tümü' || s.kategori === currentCategory;
+                const matchSearch = s.parca_kodu.toLowerCase().includes(searchQuery) ||
+                                    s.parca_adi.toLowerCase().includes(searchQuery) ||
+                                    s.tesis.toLowerCase().includes(searchQuery);
+                return matchCat && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="p-8 text-center text-slate-500 font-mono text-xs">Eşleşen parça bulunamadı.</td></tr>`;
                 return;
             }
 
-            let html = '';
-            stocks.forEach((stock, index) => {
-                const adet = stock.adet || 0;
-                const konum = stock.konum || '-';
-                const tesis = stock.tesis || 'Müşteri';
-
-                // Status color
-                let statusClass = 'status-badge status-bekleme';
-                let statusText = 'Beklemede';
-                if (adet <= 3) {
-                    statusClass = 'status-badge status-aktif';
-                    statusText = 'Düşük Stok';
-                } else if (adet <= 10) {
-                    statusClass = 'status-badge status-bekleme';
-                    statusText = 'Az Stok';
-                } else {
-                    statusClass = 'status-badge status-bekleme';
-                    statusText = 'Yeterli';
-                }
-
-                html += `
-                    <tr>
-                        <td><span class="part-code">${stock.parca_kodu || 'Bilinmiyor'}</span></td>
-                        <td>${stock.parca_adi || 'Bilinmiyor'}</td>
-                        <td><span class="${statusClass}">${adet} adet</span></td>
-                        <td>${konum}</td>
-                        <td>${tesis}</td>
-                        <td><span class="${statusClass}">${statusText}</span></td>
+            tbody.innerHTML = filtered.map(s => {
+                const badgeColor = s.adet <= 3 ? 'bg-danger/20 text-danger border-danger/40' : s.adet <= 10 ? 'bg-amber/20 text-amber border-amber/40' : 'bg-neon/20 text-neon border-neon/40';
+                return `
+                    <tr class="hover:bg-slate-800/40 transition-colors">
+                        <td class="p-4 font-mono text-xs text-cyber font-bold">${s.parca_kodu}</td>
+                        <td class="p-4 font-medium text-white">${s.parca_adi}</td>
+                        <td class="p-4"><span class="px-2.5 py-1 rounded-md text-[10px] font-mono bg-obsidian border border-slate-700 text-slate-300">${s.kategori}</span></td>
+                        <td class="p-4 font-mono"><span class="px-2.5 py-1 rounded-md border text-xs font-bold ${badgeColor}">${s.adet} adet</span></td>
+                        <td class="p-4 text-xs text-slate-400">${s.konum} <span class="text-slate-600">/</span> <strong class="text-slate-200">${s.tesis}</strong></td>
+                        <td class="p-4 text-right space-x-1">
+                            <button onclick="adjustStock('${s.parca_kodu}', -1)" class="w-8 h-8 rounded-lg bg-obsidian border border-slate-700 text-slate-300 hover:border-danger hover:text-danger transition-all"><i class="fa fa-minus text-xs"></i></button>
+                            <button onclick="adjustStock('${s.parca_kodu}', 1)" class="w-8 h-8 rounded-lg bg-obsidian border border-slate-700 text-slate-300 hover:border-neon hover:text-neon transition-all"><i class="fa fa-plus text-xs"></i></button>
+                            <button onclick="openEditModal('${s.parca_kodu}')" class="w-8 h-8 rounded-lg bg-obsidian border border-slate-700 text-slate-300 hover:border-cyber hover:text-cyber transition-all"><i class="fa fa-pen text-xs"></i></button>
+                        </td>
                     </tr>
                 `;
-            });
-
-            tbody.innerHTML = html;
+            }).join('');
         }
 
-        function showStockError() {
-            const tbody = document.getElementById('stock-table-body');
-            tbody.innerHTML = `
-                <tr>
-                    <td colspan="6" class="p-4 text-center text-[var(--slate-400)]">
-                        <i class="fa fa-exclamation-triangle text-[var(--slate-600)] mb-2 d-block"></i>
-                        <span>Stok verisi yüklenirken hata oluştu.</span>
-                    </td>
-                </tr>
-            `;
+        // Stats
+        function updateStats() {
+            document.getElementById('stat-total').textContent = stocks.reduce((acc, s) => acc + s.adet, 0);
+            document.getElementById('stat-critical').textContent = stocks.filter(s => s.adet <= 3).length;
         }
 
-        // Quick Add Part
-        function openPartAddModal() {
-            document.getElementById('part-add-modal').classList.add('active');
+        // Adjust stock (+ / -) with bot notification simulation
+        function adjustStock(code, delta) {
+            const item = stocks.find(s => s.parca_kodu === code);
+            if (!item) return;
+
+            item.adet = Math.max(0, item.adet + delta);
+            renderTable();
+            updateStats();
+
+            triggerBotNotification(`Stok Güncellendi: ${item.parca_kodu} (${delta > 0 ? '+' + delta : delta})`, `Düzenleyen: Ömer | Tesis: ${item.tesis} | Kalan: ${item.adet} adet`);
         }
 
-        function closePartAddModal() {
-            document.getElementById('part-add-modal').classList.remove('active');
+        // Modal Controls
+        function openModal() {
+            document.getElementById('edit-mode').value = 'false';
+            document.getElementById('modal-title').innerHTML = '<i class="fa fa-box-open text-neon"></i> Yeni Parça Tanımla';
+            document.getElementById('stock-form').reset();
+            document.getElementById('parca-kodu').readOnly = false;
+            document.getElementById('stock-modal').classList.remove('hidden');
+            document.getElementById('stock-modal').classList.add('flex');
         }
 
-        async function addPartQuick() {
-            const form = document.getElementById('part-add-form');
-            const formData = new FormData(form);
+        function openEditModal(code) {
+            const item = stocks.find(s => s.parca_kodu === code);
+            if (!item) return;
 
-            const data = {
-                parca_kodu: formData.get('parca_kodu'),
-                parca_adi: formData.get('parca_adi') || '',
-                adet: parseInt(formData.get('adet')) || 1,
-                konum: formData.get('konum') || 'Depo',
-                tesis: formData.get('tesis') || 'Müşteri'
-            };
+            document.getElementById('edit-mode').value = 'true';
+            document.getElementById('modal-title').innerHTML = '<i class="fa fa-pen text-cyber"></i> Parça Bilgilerini Düzenle';
+            document.getElementById('parca-kodu').value = item.parca_kodu;
+            document.getElementById('parca-kodu').readOnly = true;
+            document.getElementById('parca-adi').value = item.parca_adi;
+            document.getElementById('parca-kategori').value = item.kategori;
+            document.getElementById('parca-adet').value = item.adet;
+            document.getElementById('parca-konum').value = item.konum;
+            document.getElementById('parca-tesis').value = item.tesis;
 
-            try {
-                const response = await fetch('/api/stocks', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                    },
-                    body: JSON.stringify(data)
-                });
+            document.getElementById('stock-modal').classList.remove('hidden');
+            document.getElementById('stock-modal').classList.add('flex');
+        }
 
-                if (response.ok) {
-                    closePartAddModal();
-                    loadStockData();
-                    showNotification('✅ Parça başarıyla eklendi!', 'success');
-                } else {
-                    const err = await response.json();
-                    showNotification('❌ ' + (err.message || 'Hata'), 'error');
+        function closeModal() {
+            document.getElementById('stock-modal').classList.remove('hidden');
+            document.getElementById('stock-modal').classList.add('hidden', 'flex');
+            document.getElementById('stock-modal').classList.remove('flex');
+        }
+
+        // Save Stock
+        function saveStock() {
+            const isEdit = document.getElementById('edit-mode').value === 'true';
+            const kodu = document.getElementById('parca-kodu').value.trim();
+            const adi = document.getElementById('parca-adi').value.trim();
+            const kategori = document.getElementById('parca-kategori').value;
+            const adet = parseInt(document.getElementById('parca-adet').value);
+            const konum = document.getElementById('parca-konum').value.trim();
+            const tesis = document.getElementById('parca-tesis').value.trim();
+
+            if (isEdit) {
+                const item = stocks.find(s => s.parca_kodu === kodu);
+                if (item) {
+                    item.parca_adi = adi;
+                    item.kategori = kategori;
+                    item.adet = adet;
+                    item.konum = konum;
+                    item.tesis = tesis;
                 }
-            } catch (error) {
-                showNotification('❌ İletişim hatası', 'error');
-            }
-        }
-
-        // Create new task
-        function createNewTask(type) {
-            const taskTypes = {
-                servis: '🔧 Servis Görevi',
-                mekatronik: '⚙️ Mekatronik Görevi',
-                elektronik: '🔌 Elektronik Görevi'
-            };
-
-            showNotification('' + taskTypes[type] + ' oluşturuluyor...', 'info');
-        }
-
-        // Export Report
-        async function exportReport(type) {
-            const startDate = document.getElementById('report-start-date')?.value;
-            const endDate = document.getElementById('report-end-date')?.value;
-
-            const statusDiv = document.getElementById('report-status');
-            statusDiv.textContent = 'Rapor hazırlanıyor...';
-
-            try {
-                const response = await fetch('/api/report', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                    },
-                    body: JSON.stringify({
-                        type: type,
-                        start_date: startDate,
-                        end_date: endDate
-                    })
-                });
-
-                if (response.ok) {
-                    const result = await response.json();
-                    showNotification('✅ ' + result.message, 'success');
-
-                    // In real app, would trigger download
-                    if (type === 'excel') {
-                        // Would download Excel file
-                    } else if (type === 'pdf') {
-                        // Would download PDF file
-                    } else if (type === 'both') {
-                        // Would download both
-                    }
-                } else {
-                    const err = await response.json();
-                    showNotification('❌ ' + (err.message || 'Rapor hatası'), 'error');
+                triggerBotNotification('Parça Düzenlendi', `Parça: ${kodu} - ${adi} | Tesis: ${tesis} | Adet: ${adet}`);
+            } else {
+                if (stocks.some(s => s.parca_kodu === kodu)) {
+                    alert('Bu parça kodu zaten mevcut!');
+                    return;
                 }
-            } catch (error) {
-                showNotification('❌ İletişim hatası', 'error');
+                stocks.unshift({ parca_kodu: kodu, parca_adi: adi, kategori, adet, konum, tesis });
+                triggerBotNotification('Yeni Parça Eklendi', `Parça: ${kodu} (${kategori}) | Tesis: ${tesis} | Adet: ${adet}`);
             }
+
+            closeModal();
+            renderTable();
+            updateStats();
         }
 
-        // Show notification
-        function showNotification(message, type = 'info') {
-            // Create notification element
-            const notif = document.createElement('div');
-            notif.className = `fixed top-4 right-4 px-6 py-3 rounded-lg text-sm font-medium ${
-                type === 'success' ? 'bg-[var(--neon-zumer)] text-[var(--deep-void)]' :
-                type === 'error' ? 'bg-[var(--durus-kirmizisi)] text-white' :
-                'bg-[var(--endustriyel-amber)] text-[var(--deep-void)]'
-            }`;
-            notif.textContent = message;
-            notif.style.zIndex = '1000';
+        // Toast & Bot Notification simulation
+        function triggerBotNotification(title, msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-title').textContent = '🤖 Telegram Bot: ' + title;
+            document.getElementById('toast-msg').textContent = msg + ' (Kamil ve Ömer bilgilendirildi)';
 
-            document.body.appendChild(notif);
-
-            // Remove after 3 seconds
+            toast.classList.remove('translate-y-20', 'opacity-0');
             setTimeout(() => {
-                if (notif.parentNode) {
-                    notif.parentNode.removeChild(notif);
-                }
-            }, 3000);
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 4000);
         }
     </script>
 </body>
